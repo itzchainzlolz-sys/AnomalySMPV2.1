@@ -1,0 +1,35 @@
+name: AnomalySMP
+version: '${version}'
+main: com.anomalysmp.AnomalySMP
+api-version: '1.21'
+description: Ability-based PvP SMP with nine anomalies.
+authors: [AnomalySMP]
+
+commands:
+  ability:
+    description: Use an ability of your active anomaly.
+    usage: /ability <1|2>
+    permission: anomalysmp.use
+  anomaly:
+    description: View and manage your anomaly.
+    usage: /anomaly [info [anomaly]|cooldowns|withdraw|recipe [anomaly]|challenges]
+    permission: anomalysmp.use
+  macecooldown:
+    description: Turn the mace cooldown system on or off.
+    usage: /macecooldown <on|off|status>
+    permission: anomalysmp.macecooldown
+  anomalyadmin:
+    description: AnomalySMP administration.
+    usage: /anomalyadmin <subcommand>
+    permission: anomalysmp.admin
+
+permissions:
+  anomalysmp.use:
+    description: Use anomaly player commands.
+    default: true
+  anomalysmp.admin:
+    description: Use /anomalyadmin.
+    default: op
+  anomalysmp.macecooldown:
+    description: Use /macecooldown.
+    default: op
