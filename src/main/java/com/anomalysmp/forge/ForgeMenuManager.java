@@ -345,7 +345,7 @@ public final class ForgeMenuManager {
                 }
             }
         }
-        Bukkit.getScheduler().runTask(plugin, player::closeInventory);
+        Bukkit.getScheduler().runTask(plugin, (Runnable) player::closeInventory);
     }
 
     // ------------------------------------------------------------ item helpers
