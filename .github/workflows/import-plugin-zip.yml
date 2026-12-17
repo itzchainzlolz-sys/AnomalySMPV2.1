@@ -3,8 +3,6 @@ name: Import uploaded plugin source
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/import-plugin-zip.yml"
   workflow_dispatch:
 
 permissions:
@@ -44,7 +42,7 @@ jobs:
           echo "Archive entries:"
           unzip -Z1 "$ZIP_FILE" | sed -n '1,160p'
 
-          PROJECT_ROOT="$(find /tmp/anomaly-import -type f \\( -name 'build.gradle.kts' -o -name 'build.gradle' -o -name 'pom.xml' \\) -print -quit | xargs -r dirname)"
+          PROJECT_ROOT="$(find /tmp/anomaly-import -type f \( -name 'build.gradle.kts' -o -name 'build.gradle' -o -name 'pom.xml' \) -print -quit | xargs -r dirname)"
           if [[ -z "$PROJECT_ROOT" ]]; then
             SOURCE_DIR="$(find /tmp/anomaly-import -type d -path '*/src/main/java' -print -quit)"
             if [[ -z "$SOURCE_DIR" ]]; then
