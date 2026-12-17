@@ -1,0 +1,28 @@
+name: AnomalySMP
+version: '${version}'
+main: com.anomalysmp.AnomalySMP
+api-version: '1.21'
+description: Ability-based PvP SMP with nine anomalies.
+authors: [AnomalySMP]
+
+commands:
+  ability:
+    description: Use an ability of your active anomaly.
+    usage: /ability <1|2>
+    permission: anomalysmp.use
+  anomaly:
+    description: View and manage your anomaly.
+    usage: /anomaly [info|cooldowns|withdraw]
+    permission: anomalysmp.use
+  anomalyadmin:
+    description: AnomalySMP administration.
+    usage: /anomalyadmin <subcommand>
+    permission: anomalysmp.admin
+
+permissions:
+  anomalysmp.use:
+    description: Use anomaly player commands.
+    default: true
+  anomalysmp.admin:
+    description: Use /anomalyadmin.
+    default: op
