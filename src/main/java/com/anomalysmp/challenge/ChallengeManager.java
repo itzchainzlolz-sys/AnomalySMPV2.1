@@ -138,7 +138,7 @@ public final class ChallengeManager {
                         map.put(key.replace('|', ':'), p);
                     }
                     progress.put(id, map);
-                } catch (IllegalArgumentException ex) {
+                } catch (IllegalArgumentException progressEx) {
                     plugin.getLogger().warning("Skipping corrupt progress entry: " + uuid);
                 }
             }
