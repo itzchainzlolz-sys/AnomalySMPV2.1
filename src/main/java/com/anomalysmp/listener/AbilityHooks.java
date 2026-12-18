@@ -1,0 +1,63 @@
+package com.anomalysmp.listener;
+
+import com.anomalysmp.AnomalySMP;
+import com.anomalysmp.ability.AbilityHandles;
+import com.anomalysmp.anomaly.AnomalyStamp;
+import com.anomalysmp.anomaly.AnomalyType;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
+import org.bukkit.Material;
+
+import java.util.Optional;
+
+/** Event-driven halves of abilities: no-fall windows, ambush, reflection, interruption, cleansing. */
+public final class AbilityHooks implements Listener {
+
+    private final AnomalySMP plugin;
+    private final AbilityHandles handles;
+
+    public AbilityHooks(AnomalySMP plugin, AbilityHandles handles) {
+        this.plugin = plugin;
+        this.handles = handles;
+    }
+
+    private Optional<AnomalyType> typeOf(Player p) {
+        return plugin.ownership().get(p.getUniqueId()).map(AnomalyStamp::type);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFall(EntityDamageEvent e) {
+        if (e.getCause() == EntityDamageEvent.DamageCause.FALL
+                && e.getEntity() instanceof Player p && plugin.noFall().active(p)) {
+            e.setCancelled(true);
+        }
+    }
+
+    /** Wraith Veil: the next melee hit becomes an ambush. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onMelee(EntityDamageByEntityEvent e) {
+        if (e.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
+        if (!(e.getDamager() instanceof Player attacker) || !(e.getEntity() instanceof LivingEntity victim)) return;
+        if (typeOf(attacker).orElse(null) != AnomalyType.PHANTASM) return;
+        double bonus = handles.veil().consumeAmbush(attacker, victim);
+        if (bonus > 0) {
+            e.setDamage(e.getDamage() + bonus);
+        }
+    }
+
+    /** Milk cleanses Contagion. */
+    @EventHandler
+    public void onConsume(PlayerItemConsumeEvent e) {
+        if (e.getItem().getType() == Material.MILK_BUCKET) {
+            handles.contagion().cleanse(e.getPlayer());
+        }
+    }
+}
