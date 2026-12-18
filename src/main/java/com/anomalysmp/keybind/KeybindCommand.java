@@ -76,7 +76,8 @@ public final class KeybindCommand implements CommandExecutor, TabCompleter {
         UUID id = p.getUniqueId();
         Msg.sendInfo(p, "Keybinds are " + (kb.isEnabled(id) ? "ON" : "OFF") + ".");
         for (int i = 1; i <= 2; i++) {
-            String name = plugin.ownership().get(id).map(s -> s.type().abilityName(i == 1 ? 1 : 2)).orElse("ability " + i);
+            final int abilitySlot = i;
+            String name = plugin.ownership().get(id).map(s -> s.type().abilityName(abilitySlot)).orElse("ability " + i);
             Msg.sendInfo(p, "  Ability " + i + " (" + name + "): " + describe(kb.bind(id, i)));
         }
         Msg.sendInfo(p, "Triggers: shift-left = Shift + left-click, shift-right = Shift + right-click, shift-drop = Shift + Q.");
